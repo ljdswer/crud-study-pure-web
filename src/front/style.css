@@ -1,0 +1,207 @@
+:root {
+    --app-header-padding: 0 80px 0 80px;
+    --app-main-padding: 0 80px 0 80px;
+    --app-main-cols: 3;
+
+    --app-font-family: 'Fira Sans';
+    --app-header-font-size: clamp(16px, 3vw, 48px);
+    --app-large-font-size: clamp(12px, 1.6vw, 36px);
+    --app-medium-font-size: clamp(10px, 1.25vw, 28px);
+    --app-bg: linear-gradient(0deg, rgb(127, 172, 172) 0%, rgb(124, 186, 249) 100%);
+
+    --app-checkbox-bg-color: #50A0F1;
+    --app-checkbox-inner-color: #CBDFF4;
+    --app-header-text-color: #020275;
+
+    --app-note-color: #CBDFF4;
+    --app-note-text-color: #3D3D3F;
+    --app-note-task-container-color: #93C4F5;
+    --app-note-task-controls-gap: 10px;
+    --app-note-task-controls-control-size: calc(var(--app-medium-font-size) * 2);
+    --app-note-task-controls-size: calc(var(--app-note-task-controls-control-size) * 2 + var(--app-note-task-controls-gap));
+
+}
+
+@media only screen and (orientation: portrait) {
+    :root {
+        --app-header-padding: 0 20px 0 20px;
+        --app-main-padding: 0;
+        --app-main-cols: 1;
+
+        --app-header-font-size: clamp(16px, 3vh, 48px);
+        --app-large-font-size: clamp(12px, 1.6vh, 36px);
+        --app-medium-font-size: clamp(10px, 1.25vh, 28px);
+
+        --app-note-task-controls-cols: 4;
+        --app-note-task-controls-gap: 15px;
+        --app-note-task-controls-control-size: calc(var(--app-medium-font-size) * 2);
+        --app-note-task-controls-size: calc(var(--app-note-task-controls-control-size) * 4 + var(--app-note-task-controls-gap) * 3);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: var(--app-font-family);
+    font-weight: 400;
+    box-sizing: border-box;
+    border: 0 solid;
+}
+
+html {
+    width: 100vw;
+    height: 100vh;
+    background: var(--app-bg);
+}
+
+header {
+    padding: var(--app-header-padding);
+    display: flex;
+    justify-content: space-between;
+    height: calc(var(--app-header-font-size) * 2);
+    margin: 50px 0 50px 0;
+    color: var(--app-header-text-color);
+
+    &>.appname {
+        font-size: var(--app-header-font-size);
+    }
+
+    .userbox {
+        height: inherit;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .userimage {
+            height: 100%;
+            clip-path: circle();
+        }
+
+        .username {
+            margin: 0 40px 0 40px;
+            font-size: var(--app-header-font-size);
+        }
+
+        .usercheckbox {
+            display: block;
+            width: calc(var(--app-header-font-size) * 2);
+            height: calc(var(--app-header-font-size) * 2 / 1.8);
+            cursor: pointer;
+            user-select: none;
+
+            &>input {
+                display: none;
+            }
+
+            &>.usercheckbox-outer {
+                display: flex;
+                align-items: center;
+                width: inherit;
+                height: inherit;
+                border-radius: calc(var(--app-header-font-size) * 2);
+                background-color: var(--app-checkbox-bg-color);
+
+                &>.usercheckbox-inner {
+                    display: block;
+                    margin: 3px;
+                    width: calc(var(--app-header-font-size) * 0.85);
+                    height: 100%;
+                    clip-path: circle();
+                    background-color: var(--app-checkbox-inner-color);
+                    transition: cubic-bezier(1.000, -0.600, 0.000, 1.650) 0.3s;
+                }
+            }
+
+
+            &>input:checked~.usercheckbox-outer>.usercheckbox-inner {
+                transform: translate(var(--app-header-font-size));
+            }
+        }
+    }
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(var(--app-main-cols), 1fr);
+    gap: 8px;
+    padding: var(--app-main-padding);
+
+    &>.note {
+        padding: 20px;
+        background-color: var(--app-note-color);
+        border-radius: 15px;
+        height: min-content;
+
+        &>.note-title {
+            font-size: var(--app-large-font-size);
+            font-weight: 600;
+            color: var(--app-header-text-color);
+        }
+
+        &>.note-action-text {
+            font-size: var(--app-medium-font-size);
+            color: var(--app-note-text-color);
+        }
+
+        &>.note-task-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            margin: 10px 0 10px 0;
+            background-color: var(--app-note-task-container-color);
+            border-radius: 15px;
+            box-shadow: 2px 2px 4px #BEBEBE;
+
+            &>.note-task-text {
+                font-size: var(--app-medium-font-size);
+                color: var(--app-note-text-color);
+                margin-right: 5px;
+            }
+
+            &>.note-task-controls {
+                display: flex;
+                justify-content: center;
+                width: var(--app-note-task-controls-size);
+                min-width: var(--app-note-task-controls-size);
+                flex-wrap: wrap;
+                gap: var(--app-note-task-controls-gap);
+
+                &>.note-task-control {
+                    cursor: pointer;
+                    opacity: 30%;
+                    width: var(--app-note-task-controls-control-size);
+                }
+            }
+        }
+
+        &:first-child
+        {
+            .note-task-control-left {
+                display: none;
+            }
+            .note-task-control-right {
+                margin: 0 1px 0 1px;
+            }
+        }
+        &:last-child
+        {
+            .note-task-control-right {
+                display: none;
+            }
+            .note-task-control-left {
+                margin: 0 1px 0 1px;
+            }
+        }
+    }
+
+    &>.add-note-button {
+        padding: 10px;
+        color: var(--app-header-text-color);
+        background-color: var(--app-note-color);
+        border-radius: 15px;
+        height: min-content;
+        font-size: var(--app-large-font-size); 
+        font-weight: 600;  
+    }
+}
