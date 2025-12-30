@@ -3,23 +3,31 @@
     --app-main-padding: 0 80px 0 80px;
     --app-main-cols: 3;
 
-    --app-font-family: 'Fira Sans';
+    --app-font-family: "Fira Sans";
     --app-header-font-size: clamp(16px, 3vw, 48px);
     --app-large-font-size: clamp(12px, 1.6vw, 36px);
     --app-medium-font-size: clamp(10px, 1.25vw, 28px);
-    --app-bg: linear-gradient(0deg, rgb(127, 172, 172) 0%, rgb(124, 186, 249) 100%);
+    --app-bg: linear-gradient(
+        0deg,
+        rgb(127, 172, 172) 0%,
+        rgb(124, 186, 249) 100%
+    );
 
-    --app-checkbox-bg-color: #50A0F1;
-    --app-checkbox-inner-color: #CBDFF4;
+    --app-checkbox-bg-color: #50a0f1;
+    --app-checkbox-inner-color: #cbdff4;
     --app-header-text-color: #020275;
 
-    --app-note-color: #CBDFF4;
-    --app-note-text-color: #3D3D3F;
-    --app-note-task-container-color: #93C4F5;
+    --app-note-color: #cbdff4;
+    --app-note-text-color: #3d3d3f;
+    --app-note-task-container-color: #93c4f5;
     --app-note-task-controls-gap: 10px;
-    --app-note-task-controls-control-size: calc(var(--app-medium-font-size) * 2);
-    --app-note-task-controls-size: calc(var(--app-note-task-controls-control-size) * 2 + var(--app-note-task-controls-gap));
-
+    --app-note-task-controls-control-size: calc(
+        var(--app-medium-font-size) * 2
+    );
+    --app-note-task-controls-size: calc(
+        var(--app-note-task-controls-control-size) * 2 +
+            var(--app-note-task-controls-gap)
+    );
 }
 
 @media only screen and (orientation: portrait) {
@@ -34,8 +42,13 @@
 
         --app-note-task-controls-cols: 4;
         --app-note-task-controls-gap: 15px;
-        --app-note-task-controls-control-size: calc(var(--app-medium-font-size) * 2);
-        --app-note-task-controls-size: calc(var(--app-note-task-controls-control-size) * 4 + var(--app-note-task-controls-gap) * 3);
+        --app-note-task-controls-control-size: calc(
+            var(--app-medium-font-size) * 2
+        );
+        --app-note-task-controls-size: calc(
+            var(--app-note-task-controls-control-size) * 4 +
+                var(--app-note-task-controls-gap) * 3
+        );
     }
 }
 
@@ -62,7 +75,7 @@ header {
     margin: 50px 0 50px 0;
     color: var(--app-header-text-color);
 
-    &>.appname {
+    & > .appname {
         font-size: var(--app-header-font-size);
     }
 
@@ -89,11 +102,11 @@ header {
             cursor: pointer;
             user-select: none;
 
-            &>input {
+            & > input {
                 display: none;
             }
 
-            &>.usercheckbox-outer {
+            & > .usercheckbox-outer {
                 display: flex;
                 align-items: center;
                 width: inherit;
@@ -101,19 +114,18 @@ header {
                 border-radius: calc(var(--app-header-font-size) * 2);
                 background-color: var(--app-checkbox-bg-color);
 
-                &>.usercheckbox-inner {
+                & > .usercheckbox-inner {
                     display: block;
                     margin: 3px;
                     width: calc(var(--app-header-font-size) * 0.85);
                     height: 100%;
                     clip-path: circle();
                     background-color: var(--app-checkbox-inner-color);
-                    transition: cubic-bezier(1.000, -0.600, 0.000, 1.650) 0.3s;
+                    transition: cubic-bezier(1, -0.6, 0, 1.65) 0.3s;
                 }
             }
 
-
-            &>input:checked~.usercheckbox-outer>.usercheckbox-inner {
+            & > input:checked ~ .usercheckbox-outer > .usercheckbox-inner {
                 transform: translate(var(--app-header-font-size));
             }
         }
@@ -126,24 +138,30 @@ main {
     gap: 8px;
     padding: var(--app-main-padding);
 
-    &>.note {
+    & > .note {
         padding: 20px;
         background-color: var(--app-note-color);
         border-radius: 15px;
         height: min-content;
-
-        &>.note-title {
-            font-size: var(--app-large-font-size);
-            font-weight: 600;
-            color: var(--app-header-text-color);
+        & > .note-title-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            & > .note-title {
+                font-size: var(--app-large-font-size);
+                font-weight: 600;
+                color: var(--app-header-text-color);
+            }
         }
 
-        &>.note-action-text {
+        & > .note-action-text {
             font-size: var(--app-medium-font-size);
             color: var(--app-note-text-color);
+            cursor: pointer;
+            width: max-content;
         }
 
-        &>.note-task-container {
+        & > .note-task-container {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -151,15 +169,15 @@ main {
             margin: 10px 0 10px 0;
             background-color: var(--app-note-task-container-color);
             border-radius: 15px;
-            box-shadow: 2px 2px 4px #BEBEBE;
+            box-shadow: 2px 2px 4px #bebebe;
 
-            &>.note-task-text {
+            & > .note-task-text {
                 font-size: var(--app-medium-font-size);
                 color: var(--app-note-text-color);
                 margin-right: 5px;
             }
 
-            &>.note-task-controls {
+            & > .note-task-controls {
                 display: flex;
                 justify-content: center;
                 width: var(--app-note-task-controls-size);
@@ -167,7 +185,7 @@ main {
                 flex-wrap: wrap;
                 gap: var(--app-note-task-controls-gap);
 
-                &>.note-task-control {
+                & > .note-task-control {
                     cursor: pointer;
                     opacity: 30%;
                     width: var(--app-note-task-controls-control-size);
@@ -175,8 +193,7 @@ main {
             }
         }
 
-        &:first-child
-        {
+        &:first-child {
             .note-task-control-left {
                 display: none;
             }
@@ -184,8 +201,7 @@ main {
                 margin: 0 1px 0 1px;
             }
         }
-        &:last-child
-        {
+        &:last-child {
             .note-task-control-right {
                 display: none;
             }
@@ -195,13 +211,61 @@ main {
         }
     }
 
-    &>.add-note-button {
+    & > .add-note-button {
         padding: 10px;
         color: var(--app-header-text-color);
         background-color: var(--app-note-color);
         border-radius: 15px;
         height: min-content;
-        font-size: var(--app-large-font-size); 
-        font-weight: 600;  
+        font-size: var(--app-large-font-size);
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+    }
+}
+
+#popup-overlay {
+    visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.popup-contents {
+    display: none;
+    min-width: 60vw;
+    color: var(--app-header-text-color);
+    background-color: var(--app-note-color);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+
+    & > form {
+        display: flex;
+        flex-direction: column;
+
+        & > label {
+            margin-bottom: 10px;
+        }
+
+        & > input,
+        & > select {
+            font-size: var(--app-medium-font-size);
+            min-height: var(--app-large-font-size);
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        & > button {
+            font-size: var(--app-medium-font-size);
+            min-height: var(--app-large-font-size);
+        }
     }
 }

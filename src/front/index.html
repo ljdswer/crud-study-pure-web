@@ -31,127 +31,69 @@
             </div>
         </header>
 
-        <main>
-            <div class="note">
-                <p class="note-title">К выполнению</p>
-                <div class="note-task-container">
-                    <p class="note-task-text">
-                        Приступить к курсовой работе по оптимизации
-                    </p>
-                    <div class="note-task-controls">
-                        <img
-                            class="note-task-control note-task-control-left"
-                            src="/assets/left-arrow.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-right"
-                            src="/assets/right-arrow.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-edit"
-                            src="/assets/edit.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-delete"
-                            src="/assets/delete-button.svg"
-                            alt="Edit"
-                        />
-                    </div>
-                </div>
-                <div class="note-task-container">
-                    <p class="note-task-text">Хотя, можно и не приступать</p>
-                    <div class="note-task-controls">
-                        <img
-                            class="note-task-control note-task-control-left"
-                            src="/assets/left-arrow.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-right"
-                            src="/assets/right-arrow.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-edit"
-                            src="/assets/edit.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-delete"
-                            src="/assets/delete-button.svg"
-                            alt="Edit"
-                        />
-                    </div>
-                </div>
-                <p class="note-action-text">Добавить карточку...</p>
-            </div>
-            <div class="note">
-                <p class="note-title">Вся эта дичь...</p>
-                <div class="note-task-container">
-                    <p class="note-task-text">
-                        ... на самом деле div'ы прямо в main'е. Делать иначе мне
-                        было просто лень
-                    </p>
-                    <div class="note-task-controls">
-                        <img
-                            class="note-task-control note-task-control-left"
-                            src="/assets/left-arrow.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-right"
-                            src="/assets/right-arrow.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-edit"
-                            src="/assets/edit.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-delete"
-                            src="/assets/delete-button.svg"
-                            alt="Edit"
-                        />
-                    </div>
-                </div>
-                <p class="note-action-text">Добавить карточку...</p>
-            </div>
-            <div class="note">
-                <p class="note-title">Я котик</p>
-                <div class="note-task-container">
-                    <p class="note-task-text">Мяумяумяу мяу :3 :3 UwU мяу</p>
-                    <div class="note-task-controls">
-                        <img
-                            class="note-task-control note-task-control-left"
-                            src="/assets/left-arrow.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-right"
-                            src="/assets/right-arrow.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-edit"
-                            src="/assets/edit.svg"
-                            alt="Edit"
-                        />
-                        <img
-                            class="note-task-control note-task-control-delete"
-                            src="/assets/delete-button.svg"
-                            alt="Edit"
-                        />
-                    </div>
-                </div>
-                <p class="note-action-text">Добавить карточку...</p>
-            </div>
-            <button class="add-note-button">Добавить список...</button>
-        </main>
+        <main></main>
 
-        <body></body>
+        <div id="popup-overlay" onclick="closePopup(event)">
+            <div class="popup-contents" id="popup-create-company">
+                <form id="popup-create-company-form">
+                    <label for="popup-create-company-name">Имя компании:</label>
+                    <input
+                        type="text"
+                        id="popup-create-company-name"
+                        name="popup-create-company-name"
+                        required
+                    />
+                    <label for="popup-create-company-profile"
+                        >Профиль компании:</label
+                    >
+                    <input
+                        type="text"
+                        id="popup-create-company-profile"
+                        name="popup-create-company-profile"
+                        required
+                        disabled
+                    />
+                    <label for="popup-create-company-manager">Менеджер:</label>
+                    <input
+                        type="text"
+                        id="popup-create-company-manager"
+                        name="popup-create-company-manager"
+                        required
+                        disabled
+                    />
+                    <input
+                        type="hidden"
+                        id="popup-create-company-manager-id"
+                        name="popup-create-company-manager-id"
+                        required
+                    />
+                    <button type="submit" onclick="createCompany(event)">
+                        Создать
+                    </button>
+                </form>
+            </div>
+
+            <div class="popup-contents" id="popup-create-manager">
+                <form id="popup-create-manager-form">
+                    <label for="manager-name">Имя менеджера:</label>
+                    <input
+                        type="text"
+                        id="popup-create-manager-name"
+                        name="popup-create-manager-name"
+                        required
+                    />
+                    <label for="popup-create-manager-profile">
+                        Профиль менеджера:
+                    </label>
+                    <select
+                        name="popup-create-manager-profile"
+                        id="popup-create-manager-profile"
+                    ></select>
+                    <button type="submit" onclick="createManager(event)">
+                        Создать
+                    </button>
+                </form>
+            </div>
+        </div>
     </body>
 </html>

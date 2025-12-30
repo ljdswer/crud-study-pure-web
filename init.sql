@@ -24,11 +24,11 @@ insert into profiles (name) values
 ('Страхование жизни');
 
 insert into managers (name, profile) values
-('Андрей', 1),
+('Андрей', 2),
 ('Иван', 2),
 ('Петр', 3);
 
 insert into companies (id, name, profile, manager) values
-(uuid_generate_v4(), 'ИП Лурье', 2, 1),
-(uuid_generate_v4(), 'ООО "Вок номер два"', 2, 2),
+(uuid_generate_v4(), 'ИП Лурье', 2, 2),
+(uuid_generate_v4(), 'ООО "Вок номер два"', 2, 1),
 (uuid_generate_v4(), 'АО "Аоаоаоаоаоа"', 3, 3);
