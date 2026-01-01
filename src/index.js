@@ -6,8 +6,8 @@ dotenv.config({ path: ".env" });
 
 // Wait for PostrgeSQL to start
 // Yes, I am too lazy to make Docker healthcheck
-//const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-//await delay(5000);
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+await delay(5000);
 
 const db = new DB();
 await db.connect();
@@ -25,8 +25,19 @@ server.get("/api/v1/managers", async (req, res) => {
 });
 
 server.put("/api/v1/manager", async (req, res) => {
-  const { name, profile } = req.body;
-  const manager = await db.createManager(name, profile);
+  const { name, profile, company_limit } = req.body;
+  const manager = await db.createManager(name, profile, company_limit);
+  res.json(manager);
+});
+
+server.patch("/api/v1/manager", async (req, res) => {
+  const { manager_id, name, profile, company_limit } = req.body;
+  const manager = await db.updateManager(
+    manager_id,
+    name,
+    profile,
+    company_limit,
+  );
   res.json(manager);
 });
 
@@ -43,6 +54,12 @@ server.get("/api/v1/companies4manager/:id", async (req, res) => {
 
 server.get("/api/v1/profile/:id", async (req, res) => {
   const profile = await db.getProfileById(req.params.id);
+  res.json(profile);
+});
+
+server.put("/api/v1/profile", async (req, res) => {
+  const { name } = req.body;
+  const profile = await db.createProfile(name);
   res.json(profile);
 });
 

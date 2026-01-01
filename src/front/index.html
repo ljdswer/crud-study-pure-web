@@ -14,7 +14,7 @@
     </head>
     <body>
         <header>
-            <p class="appname">Custom Task Manager</p>
+            <p class="appname">Custom Company Manager</p>
             <div class="userbox">
                 <img
                     src="/assets/cat.png"
@@ -43,9 +43,9 @@
                         name="popup-create-company-name"
                         required
                     />
-                    <label for="popup-create-company-profile"
-                        >Профиль компании:</label
-                    >
+                    <label for="popup-create-company-profile">
+                        Профиль компании:
+                    </label>
                     <input
                         type="text"
                         id="popup-create-company-profile"
@@ -75,11 +75,27 @@
 
             <div class="popup-contents" id="popup-create-manager">
                 <form id="popup-create-manager-form">
+                    <input
+                        type="text"
+                        id="popup-create-manager-id-for-edit"
+                        name="popup-create-manager-id-for-edit"
+                        hidden
+                    />
                     <label for="manager-name">Имя менеджера:</label>
                     <input
                         type="text"
                         id="popup-create-manager-name"
                         name="popup-create-manager-name"
+                        required
+                    />
+                    <label for="manager-limit">
+                        Максимальное число клиентов:
+                    </label>
+                    <input
+                        type="number"
+                        id="popup-create-manager-limit"
+                        name="popup-create-manager-limit"
+                        min="1"
                         required
                     />
                     <label for="popup-create-manager-profile">
@@ -89,7 +105,26 @@
                         name="popup-create-manager-profile"
                         id="popup-create-manager-profile"
                     ></select>
-                    <button type="submit" onclick="createManager(event)">
+                    <input
+                        type="button"
+                        onclick="showCreateProfilePopup(event)"
+                        value="Добавить профиль"
+                    />
+                    <button type="submit" onclick="crateOrUpdateManager(event)">
+                        Создать/Обновить менеджера
+                    </button>
+                </form>
+            </div>
+            <div class="popup-contents" id="popup-create-profile">
+                <form id="popup-create-profile-form">
+                    <label for="profile-name">Имя профиля:</label>
+                    <input
+                        type="text"
+                        id="popup-create-profile-name"
+                        name="popup-create-profile-name"
+                        required
+                    />
+                    <button type="submit" onclick="createProfile(event)">
                         Создать
                     </button>
                 </form>

@@ -5,14 +5,27 @@ let managers;
 const note_template = `
   <div class="note" manager-id="<id>" ondrop="changeManagerForCompany(event)" ondragover="event.preventDefault()">
       <div class="note-title-bar">
-        <p class="note-title">Manager name</p>
-        <img
-            class="note-remove-icon"
-            src="/assets/delete-button.svg"
-            alt="Delete"
-            manager-id="<id>"
-            onclick="deleteManager(event)"
-        />
+        <div class="note-description">
+          <p class="note-title">Manager name</p>
+          <p class="note-profile">Manager profile</p>
+          <p class="note-limit">Макс. клиентов: Manager limit</p>
+        </div>
+        <div class="manager-icon-container">
+          <img
+              class="manager-icon"
+              src="/assets/edit.svg"
+              alt="Edit"
+              manager-id="<id>"
+              onclick="showEditManagerPopup(event)"
+          />
+          <img
+              class="manager-icon"
+              src="/assets/delete-button.svg"
+              alt="Delete"
+              manager-id="<id>"
+              onclick="deleteManager(event)"
+          />
+        </div>
       </div>
         <to-be-replaced>
       <p class="note-action-text" manager-id="<id>" onclick="showAddCompanyPopup(event)">Добавить компанию...</p>
@@ -25,12 +38,6 @@ const note_task_template = `
         <company-name>
       </p>
       <div class="note-task-controls">
-          <img
-              class="note-task-control note-task-control-edit"
-              src="/assets/edit.svg"
-              alt="Edit"
-              company-id="<id>"
-          />
           <img
               class="note-task-control note-task-control-delete"
               src="/assets/delete-button.svg"
@@ -98,6 +105,8 @@ async function showAddManagerPopup() {
   popup_content.style.display = "block";
   const popup_profile = document.getElementById("popup-create-manager-profile");
   popup_profile.innerHTML = "";
+  const popup_id = document.getElementById("popup-create-manager-id-for-edit");
+  popup_id.value = "";
 
   const profiles = await getProfiles();
 
@@ -109,10 +118,80 @@ async function showAddManagerPopup() {
   }
 }
 
+async function showEditManagerPopup(event) {
+  const manager_id = event.target.getAttribute("manager-id");
+  const manager = managers.find((m) => m.id == manager_id);
+
+  const popup = document.getElementById("popup-overlay");
+  popup.style.visibility = "visible";
+  const popup_content = document.getElementById("popup-create-manager");
+  popup_content.style.display = "block";
+  const popup_profile = document.getElementById("popup-create-manager-profile");
+  popup_profile.innerHTML = "";
+  const popup_id = document.getElementById("popup-create-manager-id-for-edit");
+  popup_id.value = event.target.getAttribute("manager-id");
+
+  const profiles = await getProfiles();
+
+  for (const profile of profiles) {
+    const option = document.createElement("option");
+    option.value = profile.id;
+    option.text = profile.name;
+    popup_profile.appendChild(option);
+  }
+
+  const popup_name = document.getElementById("popup-create-manager-name");
+  popup_name.value = manager.name;
+  const popup_limit = document.getElementById("popup-create-manager-limit");
+  popup_limit.value = manager.company_limit;
+  const popup_profile_id = document.getElementById(
+    "popup-create-manager-profile",
+  );
+  popup_profile_id.value = manager.profile;
+}
+
+async function showCreateProfilePopup() {
+  closePopup(null);
+
+  const popup = document.getElementById("popup-overlay");
+  popup.style.visibility = "visible";
+
+  const popup_content = document.getElementById("popup-create-profile");
+  popup_content.style.display = "block";
+}
+
 async function getProfiles() {
   const response = await fetch("/api/v1/profiles");
   const profiles = await response.json();
   return profiles;
+}
+
+async function createProfile(event) {
+  event.preventDefault();
+
+  const form = new FormData(
+    document.getElementById("popup-create-profile-form"),
+  );
+  const name = form.get("popup-create-profile-name");
+  const response = await fetch("/api/v1/profile", {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      name: name,
+    }),
+  });
+
+  if (response.ok) {
+    update();
+    closePopup(null);
+    try {
+      await response.json();
+    } catch (error) {
+      onError(error);
+    }
+  }
 }
 
 async function createCompany(event) {
@@ -137,17 +216,64 @@ async function createCompany(event) {
   if (response.ok) {
     update();
     closePopup(null);
+    try {
+      await response.json();
+    } catch (error) {
+      onError(error);
+    }
   }
 }
 
-async function createManager(event) {
+async function crateOrUpdateManager(event) {
   event.preventDefault();
+  const form_element = document.getElementById("popup-create-manager-form");
+  if (!form_element.checkValidity()) {
+    form_element.reportValidity();
+    return;
+  }
+  const form = new FormData(form_element);
 
-  const form = new FormData(
-    document.getElementById("popup-create-manager-form"),
-  );
+  if (form.get("popup-create-manager-id-for-edit")) {
+    await updateManager(form);
+  } else {
+    await createManager(form);
+  }
+}
+
+async function updateManager(form) {
+  const manager_id = form.get("popup-create-manager-id-for-edit");
   const name = form.get("popup-create-manager-name");
   const profile = form.get("popup-create-manager-profile");
+  const company_limit = form.get("popup-create-manager-limit");
+
+  const response = await fetch(`/api/v1/manager/`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      manager_id,
+      name,
+      profile,
+      company_limit,
+    }),
+  });
+
+  if (response.ok) {
+    update();
+    closePopup(null);
+    try {
+      await response.json();
+    } catch (error) {
+      onError(error);
+    }
+  }
+}
+
+async function createManager(form) {
+  const name = form.get("popup-create-manager-name");
+  const profile = form.get("popup-create-manager-profile");
+  const company_limit = form.get("popup-create-manager-limit");
 
   const response = await fetch("/api/v1/manager", {
     method: "PUT",
@@ -157,6 +283,7 @@ async function createManager(event) {
     body: JSON.stringify({
       name,
       profile,
+      company_limit,
     }),
   });
 
@@ -214,6 +341,7 @@ async function changeManagerForCompany(event) {
     update();
     try {
       await response.json();
+      closePopup(null);
     } catch (error) {
       onError(error);
     }
@@ -234,7 +362,10 @@ async function update() {
 
   let inner = "";
   for (const manager of managers) {
-    inner += note_template.replace("Manager name", manager.name);
+    inner += note_template
+      .replace("Manager name", manager.name)
+      .replace("Manager profile", manager.profile_name)
+      .replace("Manager limit", manager.company_limit);
     let companies = "";
     for (const company of manager.companies) {
       companies += note_task_template

@@ -16,14 +16,24 @@ export default class DB {
   }
 
   async getManagers() {
-    const result = await this.#client.query("SELECT * FROM managers");
+    const result = await this.#client.query(
+      "SELECT m.*, p.name as profile_name FROM managers m join profiles p on m.profile = p.id",
+    );
     return result.rows;
   }
 
-  async createManager(name, profile) {
+  async createManager(name, profile, company_limit) {
     const result = await this.#client.query(
-      "INSERT INTO managers (name, profile) VALUES ($1, $2) RETURNING *",
-      [name, profile],
+      "INSERT INTO managers (id, name, profile, company_limit) VALUES (uuid_generate_v4(), $1, $2, $3) RETURNING *",
+      [name, profile, company_limit],
+    );
+    return result.rows[0];
+  }
+
+  async updateManager(manager_id, manager_name, profile, company_limit) {
+    const result = await this.#client.query(
+      "SELECT update_manager($1, $2, $3, $4)",
+      [manager_id, profile, manager_name, company_limit],
     );
     return result.rows[0];
   }
@@ -51,6 +61,14 @@ export default class DB {
     return result.rows;
   }
 
+  async createProfile(name) {
+    const result = await this.#client.query(
+      "INSERT INTO profiles (name) VALUES ($1) RETURNING *",
+      [name],
+    );
+    return result.rows[0];
+  }
+
   async getProfileById(profileId) {
     const result = await this.#client.query(
       "SELECT * FROM profiles WHERE id = $1",
@@ -60,10 +78,10 @@ export default class DB {
   }
 
   async createCompany(name, manager_id) {
-    const result = await this.#client.query(
-      "INSERT INTO companies (id, name, manager, profile) VALUES (uuid_generate_v4(), $1, $2, (SELECT profile FROM managers WHERE id = $2)) RETURNING *",
-      [name, manager_id],
-    );
+    const result = await this.#client.query("SELECT create_company($1, $2)", [
+      name,
+      manager_id,
+    ]);
     return result.rows[0];
   }
 
@@ -77,7 +95,7 @@ export default class DB {
 
   async moveCompanyToManager(id, manager_id) {
     const result = await this.#client.query(
-      "UPDATE companies SET manager = $1 WHERE id = $2 AND profile = (SELECT profile FROM managers WHERE id = $1) RETURNING *",
+      "select * from move_company($1, $2)",
       [manager_id, id],
     );
     return result.rows[0];

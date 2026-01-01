@@ -147,10 +147,36 @@ main {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            & > .note-title {
-                font-size: var(--app-large-font-size);
-                font-weight: 600;
-                color: var(--app-header-text-color);
+
+            & > .note-description {
+                & > .note-title {
+                    font-size: var(--app-large-font-size);
+                    font-weight: 600;
+                    color: var(--app-header-text-color);
+                }
+
+                & > .note-profile {
+                    font-size: var(--app-medium-font-size);
+                    color: var(--app-note-text-color);
+                }
+
+                & > .note-limit {
+                    font-size: calc(var(--app-medium-font-size) * 0.7);
+                    color: var(--app-note-text-color);
+                }
+            }
+
+            & > .manager-icon-container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                & > .manager-icon {
+                    width: var(--app-header-font-size);
+                    height: var(--app-header-font-size);
+                    cursor: pointer;
+                    margin-left: 10px;
+                }
             }
         }
 
@@ -180,14 +206,11 @@ main {
             & > .note-task-controls {
                 display: flex;
                 justify-content: center;
-                width: var(--app-note-task-controls-size);
-                min-width: var(--app-note-task-controls-size);
                 flex-wrap: wrap;
                 gap: var(--app-note-task-controls-gap);
 
                 & > .note-task-control {
                     cursor: pointer;
-                    opacity: 30%;
                     width: var(--app-note-task-controls-control-size);
                 }
             }
